@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | PomRepair Service</title>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;500;700&family=Kanit:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --dark: #0f172a;
+            --slate-800: #1e293b;
+            --slate-500: #64748b;
+            --glass: rgba(255, 255, 255, 0.95);
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            color: var(--dark);
+        }
+
+        /* --- Login Section --- */
+        .login-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, var(--dark) 0%, #1e293b 100%);
+            display: flex; align-items: center; justify-content: center;
+            z-index: 9999;
+        }
+
+        .login-box {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            width: 90%; max-width: 400px;
+            text-align: center;
+        }
+
+        .login-icon { font-size: 3.5rem; color: var(--primary); margin-bottom: 20px; }
+        
+        .login-input {
+            width: 100%; padding: 12px; margin-bottom: 15px;
+            border: 2px solid #e2e8f0; border-radius: 12px;
+            font-size: 1rem; box-sizing: border-box; outline: none;
+        }
+
+        .login-input:focus { border-color: var(--primary); }
+
+        .btn-login {
+            width: 100%; background: var(--primary); color: white;
+            border: none; padding: 14px; border-radius: 12px;
+            font-size: 1.1rem; cursor: pointer; transition: 0.3s;
+        }
+
+        .btn-login:hover { background: #2563eb; transform: translateY(-2px); }
+
+        /* --- Dashboard Content --- */
+        #adminContentWrapper { display: none; }
+
+        .modern-nav {
+            background: var(--dark);
+            padding: 15px 0;
+            color: white;
+            position: sticky; top: 0; z-index: 100;
+        }
+
+        .container { max-width: 1200px; margin: auto; padding: 0 20px; }
+        
+        .logo { font-family: 'Exo 2', sans-serif; font-size: 1.5rem; margin: 0; }
+        .logo span { color: var(--primary); }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px; margin-top: 30px;
+        }
+
+        .stat-card {
+            background: white; padding: 25px; border-radius: 20px;
+            display: flex; align-items: center; gap: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        .stat-card i { font-size: 2.5rem; }
+        .stat-info h3 { margin: 0; font-size: 1.8rem; }
+        .stat-info span { color: var(--slate-500); }
+
+        .admin-card {
+            background: white; border-radius: 24px; padding: 30px;
+            margin-top: 30px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+            margin-bottom: 50px;
+        }
+
+        .header-flex {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 25px; flex-wrap: wrap; gap: 15px;
+        }
+
+        /* --- Table Styling --- */
+        .table-responsive { overflow-x: auto; }
+        .admin-table { width: 100%; border-collapse: collapse; min-width: 800px; }
+        .admin-table th { text-align: left; padding: 15px; border-bottom: 2px solid #f1f5f9; color: var(--slate-500); }
+        .admin-table td { padding: 15px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+
+        .status-badge {
+            padding: 5px 12px; border-radius: 50px; font-size: 0.85rem; font-weight: 500;
+        }
+
+        /* --- Buttons --- */
+        .btn-action {
+            border: none; width: 35px; height: 35px; border-radius: 8px;
+            cursor: pointer; transition: 0.3s; margin-right: 5px;
+        }
+        .btn-save { background: #10b981; color: white; }
+        .btn-delete { background: #ef4444; color: white; }
+        .btn-action:hover { transform: scale(1.1); filter: brightness(1.1); }
+
+        .status-select {
+            padding: 8px; border-radius: 8px; border: 1px solid #cbd5e1; outline: none;
+        }
+
+        /* --- Animation --- */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        .error-shake { animation: shake 0.3s ease-in-out; border: 2px solid #ef4444 !important; }
+    </style>
+</head>
+<body>
+
+    <div id="loginOverlay" class="login-overlay">
+        <div class="login-box" id="loginBox">
+            <i class="fas fa-user-shield login-icon"></i>
+            <h2 style="font-family: 'Exo 2';">PomRepair Admin</h2>
+            <p style="color: var(--slate-500); margin-bottom: 25px;">กรุณาเข้าสู่ระบบเพื่อจัดการงานซ่อม</p>
+            <input type="text" id="userField" class="login-input" placeholder="Username">
+            <input type="password" id="passField" class="login-input" placeholder="Password">
+            <button onclick="handleLogin()" class="btn-login">เข้าสู่ระบบ</button>
+            <p id="errorTxt" style="color: #ef4444; margin-top: 15px; display: none;">❌ รหัสผ่านไม่ถูกต้องนะครับช่าง!</p>
+        </div>
+    </div>
+
+    <div id="adminContentWrapper">
+        <nav class="modern-nav">
+            <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+                <h1 class="logo">Admin <span>Dashboard</span></h1>
+                <div style="display: flex; gap: 20px; align-items: center;">
+                    <a href="index.html" style="color: white; text-decoration: none;"><i class="fas fa-home"></i> หน้าเว็บ</a>
+                    <button onclick="handleLogout()" style="background:none; border: 1px solid #ef4444; color: #ef4444; padding: 5px 15px; border-radius: 8px; cursor: pointer;">ออกจากระบบ</button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-clipboard-list" style="color: var(--primary);"></i>
+                    <div class="stat-info"><span>งานทั้งหมด</span><h3 id="totalTasks">0</h3></div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-spinner fa-spin" style="color: #f59e0b;"></i>
+                    <div class="stat-info"><span>กำลังซ่อม</span><h3 id="fixingTasks">0</h3></div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-check-circle" style="color: #10b981;"></i>
+                    <div class="stat-info"><span>เสร็จแล้ว</span><h3 id="doneTasks">0</h3></div>
+                </div>
+            </div>
+
+            <div class="admin-card">
+                <div class="header-flex">
+                    <h2 style="margin:0;"><i class="fas fa-tools"></i> รายการแจ้งซ่อมล่าสุด</h2>
+                    <button onclick="loadData()" class="btn-login" style="width: auto; padding: 8px 20px; background: var(--slate-800);">
+                        <i class="fas fa-sync-alt"></i> รีเฟรชข้อมูล
+                    </button>
+                </div>
+                
+                <div id="tableContent" class="table-responsive">
+                    <p style="text-align: center; padding: 40px; color: var(--slate-500);">🚀 กำลังดึงข้อมูลจากยานแม่...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- การตั้งค่ารหัสผ่าน ---
+        const ADMIN_CRED = { user: "admin", pass: "pom1234" }; // ช่างปอมเปลี่ยนตรงนี้ได้เลยครับ
+
+        // --- URL ยานแม่ของช่างปอม ---
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbzhbmxACEUvgP5gxjwgHxlmIkTlLtXP_eN9JvxQ8M8SX1JSV4K2He9gW4Y-FXu7-25f/exec';
+
+        // 1. ระบบ Login
+        function handleLogin() {
+            const u = document.getElementById('userField').value;
+            const p = document.getElementById('passField').value;
+            const box = document.getElementById('loginBox');
+            const err = document.getElementById('errorTxt');
+
+            if(u === ADMIN_CRED.user && p === ADMIN_CRED.pass) {
+                sessionStorage.setItem('pomAdmin', 'true');
+                showDashboard();
+            } else {
+                box.classList.add('error-shake');
+                err.style.display = 'block';
+                setTimeout(() => box.classList.remove('error-shake'), 300);
+            }
+        }
+
+        function handleLogout() {
+            sessionStorage.removeItem('pomAdmin');
+            location.reload();
+        }
+
+        function showDashboard() {
+            document.getElementById('loginOverlay').style.display = 'none';
+            document.getElementById('adminContentWrapper').style.display = 'block';
+            loadData();
+        }
+
+        // 2. โหลดข้อมูล
+        function loadData() {
+            fetch(scriptURL + "?action=getAll")
+            .then(res => res.json())
+            .then(data => {
+                let allRows = data; 
+                let displayRows = data.slice(1).reverse();
+                
+                document.getElementById('totalTasks').innerText = displayRows.length;
+                document.getElementById('fixingTasks').innerText = displayRows.filter(r => r[5] === 'กำลังซ่อม').length;
+                document.getElementById('doneTasks').innerText = displayRows.filter(r => r[5] === 'เสร็จแล้ว').length;
+
+                let html = `<table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ลูกค้า/เบอร์โทร</th>
+                            <th>อุปกรณ์</th>
+                            <th>อาการเสีย</th> 
+                            <th>สถานะ</th>
+                            <th>จัดการ</th>
+                        </tr>
+                    </thead>
+                    <tbody>`;
+                
+                displayRows.forEach((row, index) => {
+                    let actualRow = allRows.length - index;
+                    html += `<tr>
+                        <td><strong>${row[1]}</strong><br><small style="color:var(--slate-500)">${row[2]}</small></td>
+                        <td>${row[3]}</td>
+                        <td><span style="background:#f1f5f9; padding:4px 8px; border-radius:6px; font-size:0.9rem;">${row[4] || "-"}</span></td> 
+                        <td><b style="color:${getStatusColor(row[5])}">${row[5]}</b></td>
+                        <td>
+                            <select id="sel-${actualRow}" class="status-select">
+                                <option value="รับงานแล้ว" ${row[5]=='รับงานแล้ว'?'selected':''}>รับงานแล้ว</option>
+                                <option value="กำลังซ่อม" ${row[5]=='กำลังซ่อม'?'selected':''}>กำลังซ่อม</option>
+                                <option value="รออะไหล่" ${row[5]=='รออะไหล่'?'selected':''}>รออะไหล่</option>
+                                <option value="เสร็จแล้ว" ${row[5]=='เสร็จแล้ว'?'selected':''}>เสร็จแล้ว</option>
+                                <option value="ยกเลิก/ไม่ผ่าน" ${row[5]=='ยกเลิก/ไม่ผ่าน'?'selected':''}>ยกเลิก/ไม่ผ่าน</option>
+                            </select>
+                            <button class="btn-action btn-save" onclick="updateStatus(${actualRow}, 'sel-${actualRow}')"><i class="fas fa-save"></i></button>
+                            <button class="btn-action btn-delete" onclick="deleteRow(${actualRow})"><i class="fas fa-trash-alt"></i></button>
+                        </td>
+                    </tr>`;
+                });
+                html += `</tbody></table>`;
+                document.getElementById('tableContent').innerHTML = html;
+            })
+            .catch(err => {
+                document.getElementById('tableContent').innerHTML = "<p style='color:red; text-align:center;'>❌ ติดต่อยานแม่ไม่สำเร็จ</p>";
+            });
+        }
+
+        function getStatusColor(s) {
+            if(s === 'เสร็จแล้ว') return '#10b981';
+            if(s === 'กำลังซ่อม') return '#f59e0b';
+            if(s === 'ยกเลิก/ไม่ผ่าน') return '#ef4444';
+            return '#3b82f6';
+        }
+
+        // 3. อัปเดตสถานะ
+        function updateStatus(rowId, selectId) {
+            const newStatus = document.getElementById(selectId).value;
+            if(!confirm(`ยืนยันการเปลี่ยนสถานะเป็น "${newStatus}" ใช่ไหมครับช่าง?`)) return;
+
+            fetch(scriptURL, {
+                method: 'POST', mode: 'no-cors',
+                body: new URLSearchParams({ 'action': 'updateStatus', 'row': rowId, 'status': newStatus })
+            })
+            .then(() => {
+                alert("✅ อัปเดตเรียบร้อยครับ!");
+                loadData();
+            });
+        }
+
+        // 4. ลบข้อมูล
+        function deleteRow(rowId) {
+            if (confirm("⚠️ ช่างปอมแน่ใจนะว่าจะลบข้อมูลแถวที่ " + rowId + " ?\nลบแล้วกู้คืนไม่ได้นะครับ!")) {
+                fetch(scriptURL, {
+                    method: 'POST', mode: 'no-cors',
+                    body: new URLSearchParams({ 'action': 'delete', 'row': rowId })
+                })
+                .then(() => {
+                    alert("🗑 ลบข้อมูลเรียบร้อย!");
+                    loadData();
+                });
+            }
+        }
+
+        // ตรวจสอบสถานะตอนเปิดหน้า
+        window.onload = function() {
+            if(sessionStorage.getItem('pomAdmin') === 'true') showDashboard();
+        };
+    </script>
+</body>
+</html>

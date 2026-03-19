@@ -1,0 +1,211 @@
+/* =========================================
+    Global Style & Variables (Future 2026)
+========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@300;500;700&family=Kanit:wght@200;300;400;500&display=swap');
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: 'Kanit', sans-serif; /* ฟอนต์ไทยหลัก */
+}
+
+/* ตั้งค่าฟอนต์เหลี่ยมดูอนาคตสำหรับหัวข้อ */
+h1, h2, h3, .logo, .btn-primary, .btn-secondary, .exo-font, .section-title-future {
+    font-family: 'Exo 2', sans-serif;
+    font-weight: 500;
+}
+
+:root {
+    --primary: #4f46e5;      /* เปลี่ยนเป็น Indigo แบบเดียวกับ Admin เพื่อความเนียน */
+    --primary-light: #6366f1;
+    --secondary: #f59e0b;    /* ส้ม ตัดให้เด่น */
+    --dark: #0f172a;         /* น้ำเงินเข้ม Slate 900 */
+    --light: #f8fafc;        /* Slate 50 สบายตา */
+    --text-main: #1e293b;    /* Slate 800 */
+    --text-muted: #64748b;   /* Slate 500 */
+    --glass-bg: rgba(15, 23, 42, 0.85); /* กระจกฝ้า */
+    --shadow-premium: 0 10px 40px rgba(0,0,0,0.06); 
+    --shadow-hover: 0 20px 60px rgba(0,0,0,0.12);
+}
+
+body { 
+    background: var(--light); 
+    color: var(--text-main); 
+    scroll-behavior: smooth; 
+    overflow-x: hidden;
+}
+
+.container { max-width: 1100px; margin: auto; padding: 0 20px; }
+
+/* =========================================
+    Navbar - Glassmorphism ล้ำๆ
+========================================= */
+.future-nav {
+    background: var(--glass-bg);
+    color: white;
+    padding: 15px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.nav-flex { display: flex; justify-content: space-between; align-items: center; }
+
+.logo { font-size: 2rem; display: flex; align-items: center; gap: 8px; cursor: default; }
+.logo i { color: #818cf8; }
+.logo span.logo-light { 
+    background: linear-gradient(90deg, #818cf8, #a855f7); 
+    -webkit-background-clip: text; 
+    -webkit-text-fill-color: transparent; 
+    font-weight: 700;
+}
+
+.nav-links { display: flex; list-style: none; }
+.nav-links li a { color: #cbd5e1; text-decoration: none; margin-left: 30px; transition: 0.3s; font-weight: 300; }
+.nav-links li a:hover { color: white; text-shadow: 0 0 10px rgba(255,255,255,0.5); }
+
+/* =========================================
+    Hero Section
+========================================= */
+.future-hero {
+    background: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.9)), 
+                url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80'); /* พื้นหลังวงจรคอม */
+    background-size: cover; background-position: center; background-attachment: fixed;
+    height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; color: white; position: relative;
+}
+
+.hero-content h2 { font-size: 4.5rem; margin-bottom: 20px; font-weight: 700; line-height: 1.1; }
+.hero-content h2 span { color: #818cf8; }
+.hero-content p { font-size: 1.25rem; color: #cbd5e1; font-weight: 300; max-width: 700px; margin: 0 auto; line-height: 1.6; }
+
+.hero-btns { margin-top: 40px; display: flex; justify-content: center; gap: 20px; }
+
+/* ปุ่มล้ำสมัย */
+.btn-primary, .btn-secondary, .btn-submit-future {
+    padding: 16px 40px; border-radius: 50px; text-decoration: none; font-size: 1.1rem; cursor: pointer; transition: 0.4s; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 10px; border: none;
+}
+.btn-primary { 
+    background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: white;
+    box-shadow: 0 10px 25px rgba(79, 70, 229, 0.4); 
+}
+.btn-secondary { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white; backdrop-filter: blur(5px); }
+
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(79, 70, 229, 0.6); filter: brightness(1.1); }
+.btn-secondary:hover { background: white; color: var(--dark); }
+
+/* =========================================
+    Trust & Services
+========================================= */
+.trust-container { position: relative; z-index: 10; margin-top: -60px; }
+.trust-grid-future {
+    display: flex; justify-content: space-around; background: white; padding: 30px; border-radius: 24px;
+    box-shadow: var(--shadow-premium); flex-wrap: wrap; gap: 20px; border: 1px solid #f1f5f9;
+}
+.trust-item-future { font-weight: 500; display: flex; align-items: center; gap: 10px; color: var(--text-main); font-size: 1.1rem; }
+.trust-item-future i { color: #10b981; font-size: 1.4rem; }
+
+.section-title-future { text-align: center; font-size: 2.5rem; color: var(--dark); margin: 80px 0 40px; }
+
+.service-grid-future { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; padding-bottom: 50px; }
+.service-card-future {
+    background: white; padding: 50px 30px; border-radius: 24px; text-align: center;
+    box-shadow: var(--shadow-premium); transition: 0.4s; border: 1px solid rgba(0,0,0,0.02); position: relative; overflow: hidden;
+}
+.service-card-future::after {
+    content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, var(--primary), #a855f7); transform: scaleX(0); transition: 0.4s;
+}
+.service-card-future:hover { transform: translateY(-10px); box-shadow: var(--shadow-hover); }
+.service-card-future:hover::after { transform: scaleX(1); }
+.service-card-future i { font-size: 3.5rem; color: var(--primary); margin-bottom: 25px; display: block; }
+
+/* =========================================
+    Status Check - ดีไซน์คลีน
+========================================= */
+.status-section-future { margin-top: 50px; }
+.status-card-future { background: white; max-width: 650px; margin: 0 auto; padding: 50px; border-radius: 32px; box-shadow: var(--shadow-premium); text-align: center; border: 1px solid #f1f5f9; }
+.status-input-group-future { display: flex; gap: 12px; margin-top: 30px; }
+.status-input-group-future input {
+    flex: 1; padding: 18px 25px; border: 2px solid #e2e8f0; border-radius: 18px; font-size: 1.1rem; outline: none; transition: 0.3s; font-family: 'Kanit';
+}
+.status-input-group-future input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1); }
+
+/* ผลลัพธ์หลายรายการ */
+.result-display-future { margin-top: 35px; text-align: left; display: none; }
+.status-item-future {
+    background: #f8fafc; border-radius: 20px; padding: 20px; margin-bottom: 15px; border: 1px solid #e2e8f0;
+    display: flex; justify-content: space-between; align-items: center; transition: 0.3s;
+}
+.status-item-future:hover { border-color: var(--primary); transform: translateX(5px); }
+.status-badge-future { padding: 8px 18px; border-radius: 12px; font-weight: 600; font-size: 0.9rem; text-transform: uppercase; }
+
+/* =========================================
+    Floating Buttons & Admin Link
+======================================== */
+.line-float-btn {
+    position: fixed; bottom: 25px; left: 25px; z-index: 999;
+    background: #00c300; color: white; padding: 12px 22px; border-radius: 50px;
+    display: flex; align-items: center; gap: 10px; text-decoration: none;
+    box-shadow: 0 10px 25px rgba(0, 195, 0, 0.3); transition: 0.3s; font-weight: 500;
+}
+.line-float-btn:hover { transform: translateY(-5px); filter: brightness(1.1); }
+
+/* ปุ่มลับเข้า Admin (ปรับให้เนียนตามที่คุยกัน) */
+.admin-access-link {
+    position: fixed; bottom: 25px; right: 25px; z-index: 999;
+    width: 48px; height: 48px; background: white; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: #94a3b8; text-decoration: none; opacity: 0.4;
+    transition: 0.4s; border: 1px solid #e2e8f0; box-shadow: var(--shadow-premium);
+}
+.admin-access-link:hover { opacity: 1; color: var(--primary); transform: rotate(15deg); }
+
+/* =========================================
+    Modal & Form
+========================================= */
+.modal-future { 
+    display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; 
+    background: rgba(15,23,42,0.7); backdrop-filter: blur(8px); 
+}
+.modal-content-future { 
+    background: white; margin: 5% auto; padding: 45px; border-radius: 30px; 
+    width: 90%; max-width: 500px; position: relative; box-shadow: 0 30px 60px rgba(0,0,0,0.3); 
+}
+.close-future { position: absolute; top: 20px; right: 25px; font-size: 2rem; cursor: pointer; color: var(--text-muted); }
+
+.input-group-future { margin-bottom: 18px; text-align: left; }
+.input-group-future label { display: block; margin-bottom: 8px; font-weight: 500; color: var(--dark); }
+.input-group-future input, .input-group-future select, .input-group-future textarea {
+    width: 100%; padding: 14px; border: 1.5px solid #e2e8f0; border-radius: 14px; font-size: 1rem; background: #f8fafc; transition: 0.3s;
+}
+.input-group-future input:focus { border-color: var(--primary); outline: none; background: white; }
+
+.btn-submit-future { width: 100%; margin-top: 15px; justify-content: center; }
+
+/* =========================================
+    Footer
+========================================= */
+.future-footer { padding: 40px 0; text-align: center; color: var(--text-muted); font-size: 0.95rem; border-top: 1px solid #e2e8f0; margin-top: 100px; }
+
+/* =========================================
+    Responsive
+========================================= */
+@media (max-width: 768px) {
+    .hero-content h2 { font-size: 2.8rem; }
+    .hero-btns { flex-direction: column; padding: 0 40px; }
+    .nav-links { display: none; }
+    .trust-grid-future { margin-top: -30px; padding: 20px; }
+    .status-input-group-future { flex-direction: column; }
+    .line-float-btn span { display: none; } /* มือถือโชว์แค่ไอคอน Line */
+    .line-float-btn { padding: 12px; width: 50px; height: 50px; justify-content: center; }
+}
+
+/* Animation */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
